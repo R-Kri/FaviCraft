@@ -12,24 +12,31 @@ body {
 }
 
 .container {
-    max-width: 1400px;
+    max-width: 1200px;
     margin: 0 auto;
     background: white;
-    border-radius: 20px;
-    padding: 40px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border-radius: 24px;
+    padding: 50px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+    position: relative;
 }
 
 h1 {
     color: #667eea;
-    margin-bottom: 10px;
-    font-size: 2.5em;
+    margin-bottom: 15px;
+    font-size: 2.8em;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: -0.02em;
 }
 
 .subtitle {
     color: #64748b;
-    margin-bottom: 30px;
-    font-size: 1.1em;
+    margin-bottom: 40px;
+    font-size: 1.2em;
+    text-align: center;
+    font-weight: 400;
+    line-height: 1.5;
 }
 
 .alert {
@@ -52,13 +59,14 @@ h1 {
 
 .upload-section {
     border: 3px dashed #cbd5e1;
-    border-radius: 12px;
-    padding: 50px;
+    border-radius: 16px;
+    padding: 60px 40px;
     text-align: center;
-    margin-bottom: 30px;
-    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    margin-bottom: 40px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
     cursor: pointer;
-    transition: all 0.3s;
+    transition: all 0.4s ease;
+    position: relative;
 }
 
 .upload-section:hover {
@@ -95,18 +103,19 @@ input[type="file"] {
 }
 
 .controls {
-    background: #f8fafc;
-    border-radius: 12px;
-    padding: 30px;
-    margin-bottom: 30px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 16px;
+    padding: 35px;
+    margin-bottom: 40px;
     display: none;
+    border: 1px solid #e2e8f0;
 }
 
 .control-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
-    margin-bottom: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 35px;
+    margin-bottom: 25px;
 }
 
 .control-group label {
@@ -124,6 +133,7 @@ input[type="range"] {
     background: #e2e8f0;
     outline: none;
     -webkit-appearance: none;
+    appearance: none;
 }
 
 input[type="range"]::-webkit-slider-thumb {
@@ -158,8 +168,9 @@ input[type="range"]::-moz-range-thumb {
 .comparison {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    margin-bottom: 40px;
+    gap: 40px;
+    margin-bottom: 50px;
+    padding: 0 20px;
 }
 
 .comparison-item {
@@ -197,9 +208,10 @@ canvas {
 
 .output-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 25px;
-    margin-top: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+    margin: 30px 0;
+    padding: 0 10px;
 }
 
 .output-item {
@@ -240,22 +252,50 @@ canvas {
     box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
 }
 
+.action-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    padding: 20px 0;
+}
+
 .download-all {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
-    padding: 16px 40px;
+    padding: 18px 36px;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     cursor: pointer;
     font-size: 16px;
     font-weight: 600;
-    margin-top: 20px;
-    transition: transform 0.2s;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
 }
 
 .download-all:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.generate-html {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    color: white;
+    padding: 18px 36px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(5, 150, 105, 0.2);
+}
+
+.generate-html:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(5, 150, 105, 0.4);
 }
 
 .stats {
@@ -270,4 +310,119 @@ canvas {
     color: #4338ca;
     font-size: 13px;
     margin: 5px 0;
+}
+
+/* New Phase 2 Features Styles */
+.ai-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+    opacity: 1 !important;
+}
+
+.batch-info {
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Enhanced responsive design */
+@media (max-width: 768px) {
+    .control-row {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .comparison {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 0;
+    }
+    
+    .output-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+    
+    .container {
+        padding: 25px;
+        margin: 10px;
+    }
+    
+    .upload-section {
+        padding: 40px 25px;
+    }
+    
+    h1 {
+        font-size: 2.2em;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .download-all, .generate-html {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+/* Loading states */
+.processing {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Notification animations */
+#notification {
+    animation: notificationSlide 0.3s ease-out;
+}
+
+@keyframes notificationSlide {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Enhanced upload section */
+.upload-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+    transform: rotate(45deg);
+    transition: all 0.5s;
+    opacity: 0;
+}
+
+.upload-section:hover::before {
+    opacity: 1;
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
 }

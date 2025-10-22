@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaviCraft - Professional Favicon Generator</title>
+    <meta name="description" content="Create perfect favicons with smart auto-crop and batch processing. Free online tool with no signup required.">
+    
+    <!-- Favicon Implementation -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png?v=1">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png?v=1">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png?v=1">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicons/android-chrome-192x192.png?v=1">
+    <link rel="icon" type="image/png" sizes="512x512" href="favicons/android-chrome-512x512.png?v=1">
+    <meta name="msapplication-TileColor" content="#667eea">
+    <meta name="theme-color" content="#667eea">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 FaviCraft</h1>
+        <p class="subtitle">Professional favicon generator with smart auto-crop and batch processing</p>
+
+        <div class="alert">
+            <h3>⚠️ Why Your Logo Looks Small</h3>
+            <p><strong>Problem:</strong> Your favicon image has too much transparent/white space around it. This makes the actual logo appear tiny in browser tabs.</p>
+            <p><strong>Solution:</strong> This tool will automatically detect and crop the empty space, then generate perfectly sized favicons that fill the entire space, making your logo look MUCH bigger!</p>
+        </div>
+
+        <div class="upload-section" id="uploadSection">
+            <p style="color: #64748b; margin-bottom: 20px; font-size: 18px;">📁 Drag & drop your favicon(s) here, or click to browse</p>
+            <label for="fileInput" class="upload-btn">Choose Your Favicon(s)</label>
+            <input type="file" id="fileInput" accept="image/*" multiple>
+            <p id="fileName" style="margin-top: 15px; color: #94a3b8; font-size: 14px;"></p>
+            <div class="batch-info" style="margin-top: 15px; padding: 12px; background: #f8fafc; border-radius: 8px; border-left: 3px solid #667eea;">
+                <p style="color: #475569; font-size: 13px; margin: 0; font-weight: 500;">💡 Select multiple files for batch processing! Supports PNG, JPG, WebP, SVG up to 10MB each.</p>
+            </div>
+        </div>
+
+        <div class="controls" id="controls">
+            <h3 style="margin-bottom: 20px; color: #1e293b;">🎨 Adjust Settings</h3>
+            <div class="control-row">
+                <div class="control-group">
+                    <label>Crop Aggressiveness: <span class="value-display" id="cropValue">Auto</span></label>
+                    <input type="range" id="cropSlider" min="0" max="20" value="5" step="1">
+                    <p style="font-size: 12px; color: #64748b; margin-top: 5px;">Higher = More aggressive cropping</p>
+                </div>
+                <div class="control-group">
+                    <label>Final Padding: <span class="value-display" id="paddingValue">8%</span></label>
+                    <input type="range" id="paddingSlider" min="0" max="20" value="8" step="1">
+                    <p style="font-size: 12px; color: #64748b; margin-top: 5px;">Space around logo in final output</p>
+                </div>
+                <div class="control-group">
+                    <label>Background:</label>
+                    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                        <label style="display: flex; align-items: center; gap: 8px; margin: 0;">
+                            <input type="checkbox" id="transparentBg" style="width: 20px; height: 20px; cursor: pointer;">
+                            <span style="font-weight: normal; font-size: 14px;">Transparent</span>
+                        </label>
+                        <input type="color" id="bgColor" value="#ffffff" style="width: 100px; height: 40px; border-radius: 8px; border: 2px solid #e2e8f0; cursor: pointer;">
+                        <button id="removeBgBtn" class="ai-btn" style="padding: 8px 16px; background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform 0.2s; opacity: 0.7;" title="Advanced feature - Remove background automatically">🤖 Smart Remove BG</button>
+                    </div>
+                    <p style="font-size: 11px; color: #64748b; margin-top: 5px;">Smart background removal (optional advanced feature)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="preview-section" id="previewSection">
+            <h2 style="margin-bottom: 20px; color: #1e293b;">👀 Before & After Comparison</h2>
+            <div class="comparison">
+                <div class="comparison-item">
+                    <h3>❌ Original (Too Small)</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="originalCanvas" width="32" height="32"></canvas>
+                    </div>
+                    <p class="size-label">Your current favicon at 32x32</p>
+                    <div class="stats">
+                        <p><strong>Issue:</strong> <span id="originalIssue"></span></p>
+                    </div>
+                </div>
+                <div class="comparison-item">
+                    <h3>✅ Optimized (Bigger!)</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="optimizedCanvas" width="32" height="32"></canvas>
+                    </div>
+                    <p class="size-label">Cropped and resized to 32x32</p>
+                    <div class="stats">
+                        <p><strong>Improvement:</strong> <span id="improvement"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin-bottom: 20px; color: #1e293b;">💾 Download All Sizes</h2>
+            <div class="output-grid" id="outputGrid"></div>
+            <div class="action-buttons">
+                <button class="download-all" id="downloadAllBtn">⬇️ Download All Favicons</button>
+                <button class="generate-html" id="generateHtmlBtn">📋 Copy HTML Code</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

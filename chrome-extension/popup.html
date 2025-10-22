@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaviCraft Extension</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 FaviCraft</h1>
+            <p>AI-Powered Favicon Generator</p>
+        </div>
+        
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📁</div>
+            <p>Drop image here or click to browse</p>
+            <input type="file" id="fileInput" accept="image/*" multiple>
+        </div>
+        
+        <div class="controls" id="controls" style="display: none;">
+            <div class="control-group">
+                <label>Crop: <span id="cropValue">Auto</span></label>
+                <input type="range" id="cropSlider" min="0" max="20" value="5">
+            </div>
+            
+            <div class="control-group">
+                <label>Padding: <span id="paddingValue">8%</span></label>
+                <input type="range" id="paddingSlider" min="0" max="20" value="8">
+            </div>
+            
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="transparentBg"> Transparent BG
+                </label>
+                <button id="removeBgBtn" class="ai-btn">🤖 AI Remove BG</button>
+            </div>
+        </div>
+        
+        <div class="preview" id="preview" style="display: none;">
+            <canvas id="previewCanvas" width="64" height="64"></canvas>
+        </div>
+        
+        <div class="actions" id="actions" style="display: none;">
+            <button id="downloadBtn" class="primary-btn">⬇️ Download ZIP</button>
+            <button id="openFullBtn" class="secondary-btn">🚀 Open Full Tool</button>
+        </div>
+        
+        <div class="footer">
+            <a href="#" id="openFull">Open Full FaviCraft Tool</a>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
