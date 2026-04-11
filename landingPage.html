@@ -3,125 +3,283 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Create perfect favicons in seconds. Free online tool to crop, resize, and optimize your website favicon with transparent backgrounds. No signup required.">
-    <meta name="keywords" content="favicon generator, favicon maker, icon creator, favicon crop, transparent favicon, website icon, favicon tool">
+
+    <!-- Primary SEO -->
+    <title>FaviCraft — Free Favicon Generator | Create Perfect Website Icons</title>
+    <meta name="description" content="Generate professional favicons in seconds. Smart auto-crop removes wasted whitespace, making your logo appear bigger in browser tabs. Free, private, no signup required.">
+    <meta name="keywords" content="favicon generator, favicon maker, favicon creator, favicon resize, favicon crop, transparent favicon, website icon generator, free favicon tool, ICO generator">
     <meta name="author" content="FaviCraft">
-    <meta property="og:title" content="FaviCraft - Professional Favicon Generator">
-    <meta property="og:description" content="Create perfect favicons in seconds. Smart auto-crop, batch processing, and professional results. 100% free, no signup required.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicraft.com/">
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://favicraft.com/">
+    <meta property="og:title" content="FaviCraft — Free Favicon Generator">
+    <meta property="og:description" content="Generate professional favicons in seconds. Smart auto-crop, all sizes in one ZIP. 100% free, no signup required.">
+    <meta property="og:image" content="https://favicraft.com/favicons/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="FaviCraft">
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="FaviCraft - Professional Favicon Generator">
-    <meta name="twitter:description" content="Create perfect favicons in seconds. Professional tool with smart auto-crop and batch processing.">
-    <title>FaviCraft - Professional Favicon Generator | Create Perfect Website Icons</title>
-    <link rel="canonical" href="https://favicraft.com">
-    
-    <!-- Favicon Implementation -->
+    <meta name="twitter:title" content="FaviCraft — Free Favicon Generator">
+    <meta name="twitter:description" content="Smart auto-crop, all sizes, no signup. Create perfect favicons in seconds.">
+    <meta name="twitter:image" content="https://favicraft.com/favicons/og-image.png">
+
+    <!-- Favicons -->
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png?v=1">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png?v=1">
-    <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png?v=1">
-    <link rel="icon" type="image/png" sizes="192x192" href="favicons/android-chrome-192x192.png?v=1">
-    <link rel="icon" type="image/png" sizes="512x512" href="favicons/android-chrome-512x512.png?v=1">
-    <meta name="msapplication-TileColor" content="#667eea">
-    <meta name="theme-color" content="#667eea">
-    
+    <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicons/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="favicons/android-chrome-512x512.png">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="msapplication-TileColor" content="#6366f1">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="landing.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "FaviCraft",
+        "url": "https://favicraft.com/",
+        "description": "Free online favicon generator with smart auto-crop, batch processing, and all standard sizes in one download.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Smart auto-crop",
+            "Batch processing",
+            "Transparent background support",
+            "All favicon sizes (16x16 to 512x512)",
+            "ZIP download",
+            "HTML implementation code",
+            "No account required",
+            "Browser-side processing"
+        ]
+    }
+    </script>
 </head>
 <body>
-    <!-- Hero Section -->
+
+    <!-- Navbar -->
+    <nav class="nav" id="nav" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo" aria-label="FaviCraft home">
+                <div class="nav-logo-mark" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="1" y="1" width="7" height="7" rx="1.5"/>
+                        <rect x="10" y="1" width="7" height="7" rx="1.5"/>
+                        <rect x="1" y="10" width="7" height="7" rx="1.5"/>
+                        <rect x="10" y="10" width="7" height="7" rx="1.5"/>
+                    </svg>
+                </div>
+                <span class="nav-logo-text">FaviCraft</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <a href="./main.html" class="nav-cta">Create Favicon</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
     <section class="hero">
         <div class="hero-content">
-            <h1>Create Perfect Favicons in Seconds</h1>
-            <p>Professional favicon generator with smart auto-crop and batch processing. Create perfect website icons in seconds.</p>
-            <a href="./main.html" class="cta-button">Start Creating for Free →</a>
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot" aria-hidden="true"></span>
+                    100% Free · No Account Needed
+                </div>
+                <h1>Create <span class="gradient-text">Perfect Favicons</span> in Seconds</h1>
+                <p>Smart auto-crop removes wasted whitespace so your logo fills the browser tab. Get all sizes in one click — completely free.</p>
+                <div class="hero-actions">
+                    <a href="./main.html" class="btn-primary">
+                        Start for Free
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M2 8a.75.75 0 01.75-.75h8.69L9.22 5.03a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.75A.75.75 0 012 8z" clip-rule="evenodd"/></svg>
+                    </a>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 1a4.5 4.5 0 00-4.5 4.5v.745a3.75 3.75 0 00-1.956 3.48c.02 1.517 1.16 2.757 2.61 3.05A4.5 4.5 0 008 15a4.5 4.5 0 003.846-2.225c1.45-.293 2.59-1.533 2.61-3.05a3.75 3.75 0 00-1.956-3.48V5.5A4.5 4.5 0 008 1zm0 1.5a3 3 0 013 3v1.25a2.25 2.25 0 011.5 2.12v.13a2.25 2.25 0 01-1.75 2.198A3 3 0 018 13.5a3 3 0 01-2.75-1.802A2.25 2.25 0 013.5 9.5v-.13a2.25 2.25 0 011.5-2.12V5.5a3 3 0 013-3z" clip-rule="evenodd"/></svg>
+                        Privacy first — images never leave your device
+                    </div>
+                    <div class="trust-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.28 5.78a.75.75 0 00-1.06-1.06L7 8.94 5.78 7.72a.75.75 0 00-1.06 1.06l1.75 1.75a.75.75 0 001.06 0l3.75-3.75z" clip-rule="evenodd"/></svg>
+                        No watermarks, no limits
+                    </div>
+                    <div class="trust-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path d="M8.75 2.75a.75.75 0 00-1.5 0v5.69L5.03 6.22a.75.75 0 00-1.06 1.06l3.5 3.5a.75.75 0 001.06 0l3.5-3.5a.75.75 0 00-1.06-1.06L8.75 8.44V2.75z"/><path d="M3.5 9.75a.75.75 0 00-1.5 0v1.5A2.75 2.75 0 004.75 14h6.5A2.75 2.75 0 0014 11.25v-1.5a.75.75 0 00-1.5 0v1.5c0 .69-.56 1.25-1.25 1.25h-6.5c-.69 0-1.25-.56-1.25-1.25v-1.5z"/></svg>
+                        All sizes in one ZIP
+                    </div>
+                </div>
+            </div>
 
-            <div class="trust-badges">
-                <div class="badge">
-                    <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
-                    100% Free
-                </div>
-                <div class="badge">
-                    <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                    No Signup Required
-                </div>
-                <div class="badge">
-                    <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
-                    Instant Results
+            <!-- Browser Mockup Visual -->
+            <div class="hero-visual" aria-hidden="true">
+                <div class="browser-mockup">
+                    <div class="browser-chrome">
+                        <div class="browser-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="browser-address">favicraft.com</div>
+                    </div>
+                    <div class="browser-tabbar">
+                        <div class="browser-tab active">
+                            <div class="tab-fav optimized"></div>
+                            <span>My Website</span>
+                        </div>
+                        <div class="browser-tab">
+                            <div class="tab-fav dim"></div>
+                            <span>Old Site</span>
+                        </div>
+                    </div>
+                    <div class="browser-body">
+                        <div class="favicon-demo">
+                            <div class="demo-item">
+                                <div class="demo-box before">
+                                    <div class="demo-icon-before"></div>
+                                </div>
+                                <p class="demo-label">Before</p>
+                                <p class="demo-desc">Tiny icon, lost in whitespace</p>
+                            </div>
+                            <div class="demo-arrow-wrap">
+                                <div class="demo-arrow">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M2 8a.75.75 0 01.75-.75h8.69L9.22 5.03a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.75A.75.75 0 012 8z" clip-rule="evenodd"/></svg>
+                                </div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-box after">
+                                    <div class="demo-icon-after"></div>
+                                </div>
+                                <p class="demo-label">After</p>
+                                <p class="demo-desc">Full size, professional</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="features">
+    <!-- Stats Bar -->
+    <div class="stats-bar">
         <div class="container">
-            <h2 class="section-title">Why Choose FaviCraft?</h2>
-            <p class="section-subtitle">Professional-grade favicon generator with smart features, completely free.</p>
+            <div class="stat-item fade-in">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Favicon sizes generated</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Browser-side processing</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Cost. Forever free.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Features</span>
+                <h2 class="section-title">Why Choose FaviCraft?</h2>
+                <p class="section-subtitle">Professional-grade favicon generation with smart features — all at zero cost.</p>
+            </div>
 
             <div class="features-grid">
                 <div class="feature-card fade-in">
-                    <div class="feature-icon">✂️</div>
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7.848 8.25l1.536.887M7.848 8.25a3 3 0 11-5.196-3 3 3 0 015.196 3zm1.536.887a2.165 2.165 0 011.083 1.839c.005.351.054.695.14 1.024M9.384 9.137l2.077 1.199M7.848 15.75l1.536-.887m-1.536.887a3 3 0 11-5.196 3 3 3 0 015.196-3zm1.536-.887a2.165 2.165 0 001.083-1.838c.005-.352.054-.695.14-1.025m-1.223 2.863l2.077-1.199m0-3.328a4.323 4.323 0 012.068-1.379l5.325-1.628a4.5 4.5 0 012.48-.044l.803.215-7.794 4.5m-2.882-1.664L10.923 12m6.477 5.302l-.394.829a.75.75 0 01-1.356-.376l-.34-3.337"/></svg>
+                    </div>
                     <h3>Smart Auto-Crop</h3>
-                    <p>Automatically detects and removes empty space around your logo. No more tiny icons in browser tabs!</p>
+                    <p>Detects and removes empty space around your logo automatically. No more tiny icons drowning in transparent padding.</p>
                 </div>
 
                 <div class="feature-card fade-in">
-                    <div class="feature-icon">🎨</div>
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88"/></svg>
+                    </div>
                     <h3>Smart Backgrounds</h3>
-                    <p>Smart background handling and transparent options. Perfect for logos that adapt to any website theme.</p>
+                    <p>Choose transparent, solid color, or remove backgrounds entirely. Perfect for logos that adapt to any website theme.</p>
                 </div>
 
                 <div class="feature-card fade-in">
-                    <div class="feature-icon">📐</div>
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+                    </div>
                     <h3>All Sizes Included</h3>
-                    <p>Get 16x16, 32x32, 180x180, 192x192, and 512x512 in one go. Optimized for all devices and platforms.</p>
+                    <p>Generates 16×16, 32×32, 180×180, 192×192, and 512×512 in one go — optimized for every browser and platform.</p>
                 </div>
 
                 <div class="feature-card fade-in">
-                    <div class="feature-icon">⚡</div>
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.964-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
                     <h3>Real-Time Preview</h3>
-                    <p>See before/after comparison instantly. Adjust settings and watch your favicon improve in real-time.</p>
+                    <p>Side-by-side before/after comparison updates instantly as you adjust settings. See exactly what your visitors will see.</p>
                 </div>
 
                 <div class="feature-card fade-in">
-                    <div class="feature-icon">📦</div>
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                    </div>
                     <h3>Bulk Download</h3>
-                    <p>Download all sizes as a ZIP file. Just extract and upload to your website - it's that simple!</p>
+                    <p>Get all sizes plus the HTML implementation code in a single ZIP. Extract and upload — you're done in minutes.</p>
                 </div>
 
                 <div class="feature-card fade-in">
-                    <div class="feature-icon">🎯</div>
+                    <div class="feature-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7.864 4.243A7.5 7.5 0 0119.5 10.5c0 2.92-.556 5.709-1.568 8.268M5.742 6.364A7.465 7.465 0 004.5 10.5a7.464 7.464 0 01-1.15 3.993m1.989 3.559A11.209 11.209 0 008.25 10.5a3.75 3.75 0 117.5 0c0 .527-.021 1.049-.064 1.565M12 10.5a14.94 14.94 0 01-3.6 9.75m6.633-4.596a18.666 18.666 0 01-2.485 5.33"/></svg>
+                    </div>
                     <h3>Pixel Perfect</h3>
-                    <p>Advanced algorithms ensure your favicon looks crisp and professional at every size.</p>
+                    <p>Advanced algorithms ensure crisp rendering at every size. Your favicon will look sharp on retina and standard displays alike.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- How It Works -->
-    <section class="how-it-works">
+    <section class="how-it-works" id="how-it-works">
         <div class="container">
-            <h2 class="section-title">How It Works</h2>
-            <p class="section-subtitle">Three simple steps to create your perfect favicon</p>
+            <div class="section-header">
+                <span class="section-label">Process</span>
+                <h2 class="section-title">Three Steps to a Perfect Favicon</h2>
+                <p class="section-subtitle">From raw image to production-ready files — no design skills required.</p>
+            </div>
 
             <div class="steps">
                 <div class="step fade-in">
                     <div class="step-number">1</div>
                     <h3>Upload Your Logo</h3>
-                    <p>Drag & drop or click to upload. Works with PNG, JPG, SVG - any image format!</p>
+                    <p>Drag & drop or browse to upload. Supports PNG, JPG, SVG, WebP up to 10MB each. Batch multiple files at once.</p>
                 </div>
-
                 <div class="step fade-in">
                     <div class="step-number">2</div>
                     <h3>Adjust & Preview</h3>
-                    <p>Fine-tune cropping, padding, and background. See live preview of your changes.</p>
+                    <p>Fine-tune crop aggressiveness, padding, and background color. Watch changes apply in real time.</p>
                 </div>
-
                 <div class="step fade-in">
                     <div class="step-number">3</div>
-                    <h3>Download & Use</h3>
-                    <p>Get all sizes in one ZIP. Copy the HTML code and you're done!</p>
+                    <h3>Download & Ship</h3>
+                    <p>Download all sizes as a ZIP. Copy the generated HTML snippet and paste it into your site's <code>&lt;head&gt;</code>.</p>
                 </div>
             </div>
         </div>
@@ -130,55 +288,70 @@
     <!-- Benefits -->
     <section class="benefits">
         <div class="container">
-            <h2 class="section-title">Everything You Need</h2>
-            <p class="section-subtitle">Premium features that professional developers and designers love</p>
+            <div class="section-header">
+                <span class="section-label">Why FaviCraft</span>
+                <h2 class="section-title">Everything You Need, Nothing You Don't</h2>
+                <p class="section-subtitle">Built for developers and designers who want results fast.</p>
+            </div>
 
             <div class="benefits-list">
                 <div class="benefit-item fade-in">
-                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M12.416 3.376a.75.75 0 01.208 1.04l-5 7.5a.75.75 0 01-1.154.114l-3-3a.75.75 0 011.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 011.04-.207z" clip-rule="evenodd"/></svg>
+                    </div>
                     <div class="benefit-content">
                         <h4>No Watermarks</h4>
-                        <p>Clean exports with no branding or watermarks on your favicons.</p>
+                        <p>Clean exports with no branding on your favicons. They're yours, completely.</p>
                     </div>
                 </div>
 
                 <div class="benefit-item fade-in">
-                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M12.416 3.376a.75.75 0 01.208 1.04l-5 7.5a.75.75 0 01-1.154.114l-3-3a.75.75 0 011.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 011.04-.207z" clip-rule="evenodd"/></svg>
+                    </div>
                     <div class="benefit-content">
                         <h4>Unlimited Usage</h4>
-                        <p>Create as many favicons as you need. No daily limits or restrictions.</p>
+                        <p>Generate as many favicons as you need. No daily limits, no restrictions.</p>
                     </div>
                 </div>
 
                 <div class="benefit-item fade-in">
-                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M12.416 3.376a.75.75 0 01.208 1.04l-5 7.5a.75.75 0 01-1.154.114l-3-3a.75.75 0 011.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 011.04-.207z" clip-rule="evenodd"/></svg>
+                    </div>
                     <div class="benefit-content">
                         <h4>Privacy First</h4>
-                        <p>All processing happens in your browser. Your images never touch our servers.</p>
+                        <p>All processing runs in your browser. Your images never touch a server.</p>
                     </div>
                 </div>
 
                 <div class="benefit-item fade-in">
-                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M12.416 3.376a.75.75 0 01.208 1.04l-5 7.5a.75.75 0 01-1.154.114l-3-3a.75.75 0 011.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 011.04-.207z" clip-rule="evenodd"/></svg>
+                    </div>
                     <div class="benefit-content">
                         <h4>Mobile Friendly</h4>
-                        <p>Works perfectly on desktop, tablet, and mobile devices.</p>
+                        <p>Works on desktop, tablet, and mobile. Responsive layout from the ground up.</p>
                     </div>
                 </div>
 
                 <div class="benefit-item fade-in">
-                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M12.416 3.376a.75.75 0 01.208 1.04l-5 7.5a.75.75 0 01-1.154.114l-3-3a.75.75 0 011.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 011.04-.207z" clip-rule="evenodd"/></svg>
+                    </div>
                     <div class="benefit-content">
-                        <h4>SEO Optimized</h4>
-                        <p>Generated HTML code includes best practices for SEO and performance.</p>
+                        <h4>SEO-Ready HTML</h4>
+                        <p>Generated code follows best practices. Copy-paste and you're done.</p>
                     </div>
                 </div>
 
                 <div class="benefit-item fade-in">
-                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M12.416 3.376a.75.75 0 01.208 1.04l-5 7.5a.75.75 0 01-1.154.114l-3-3a.75.75 0 011.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 011.04-.207z" clip-rule="evenodd"/></svg>
+                    </div>
                     <div class="benefit-content">
-                        <h4>Always Updated</h4>
-                        <p>We continuously add new features based on user feedback.</p>
+                        <h4>Works Offline</h4>
+                        <p>Once loaded, FaviCraft runs entirely offline. No internet needed after the first visit.</p>
                     </div>
                 </div>
             </div>
@@ -186,78 +359,60 @@
     </section>
 
     <!-- FAQ -->
-    <section class="faq">
+    <section class="faq" id="faq">
         <div class="container">
-            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="section-header">
+                <span class="section-label">FAQ</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
 
             <div class="faq-list">
-                <div class="faq-item">
-                    <div class="faq-question">
-                        What is a favicon?
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        A favicon is the small icon that appears in your browser tab, bookmarks, and browser history. It helps users quickly identify your website among multiple open tabs and creates brand recognition.
+                <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <div class="faq-question" itemprop="name">What is a favicon?<span class="faq-toggle">+</span></div>
+                    <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <span itemprop="text">A favicon is the small icon shown in browser tabs, bookmarks, and search results. It reinforces brand recognition and helps users find your tab among dozens of open pages.</span>
                     </div>
                 </div>
 
-                <div class="faq-item">
-                    <div class="faq-question">
-                        Is FaviCraft really free?
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        Yes! FaviCraft is 100% free with no hidden costs, no watermarks, and no signup required. All professional features are included at no charge.
+                <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <div class="faq-question" itemprop="name">Is FaviCraft really free?<span class="faq-toggle">+</span></div>
+                    <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <span itemprop="text">Yes, completely free. No hidden costs, no watermarks, no signup. Every professional feature is included at no charge — forever.</span>
                     </div>
                 </div>
 
-                <div class="faq-item">
-                    <div class="faq-question">
-                        What image formats are supported?
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        FaviCraft supports all common image formats including PNG, JPG, JPEG, SVG, WebP, and GIF. For best results, we recommend using PNG files with transparent backgrounds.
+                <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <div class="faq-question" itemprop="name">What image formats are supported?<span class="faq-toggle">+</span></div>
+                    <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <span itemprop="text">FaviCraft supports PNG, JPG, JPEG, SVG, WebP, and GIF. For best results, use PNG with a transparent background. SVG files are rasterized automatically.</span>
                     </div>
                 </div>
 
-                <div class="faq-item">
-                    <div class="faq-question">
-                        Do my images get uploaded to your servers?
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        No! All processing happens directly in your browser using JavaScript. Your images never leave your device, ensuring complete privacy and security. This also makes the tool work offline once loaded.
+                <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <div class="faq-question" itemprop="name">Do my images get uploaded to a server?<span class="faq-toggle">+</span></div>
+                    <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <span itemprop="text">No. All processing happens in your browser using JavaScript. Your images never leave your device, ensuring complete privacy. The tool also works offline once the page is loaded.</span>
                     </div>
                 </div>
 
-                <div class="faq-item">
-                    <div class="faq-question">
-                        What sizes should I use for my website?
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        FaviCraft generates all the sizes you need: 16x16 and 32x32 for browser tabs, 180x180 for Apple devices, and 192x192 plus 512x512 for Android. Use all of them for complete compatibility across all devices and platforms.
+                <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <div class="faq-question" itemprop="name">Which favicon sizes do I need?<span class="faq-toggle">+</span></div>
+                    <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <span itemprop="text">FaviCraft generates all the sizes you need: 16×16 and 32×32 for browser tabs, 180×180 for Apple devices, and 192×192 plus 512×512 for Android. Use all five for complete compatibility.</span>
                     </div>
                 </div>
 
-                <div class="faq-item">
-                    <div class="faq-question">
-                        How do I add the favicon to my website?
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        After downloading, upload the favicon files to your website's root directory or a /favicons folder. Then add the provided HTML code to your website's &lt;head&gt; section. FaviCraft generates the complete HTML code for you!
+                <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <div class="faq-question" itemprop="name">How do I add the favicon to my website?<span class="faq-toggle">+</span></div>
+                    <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <span itemprop="text">Upload the favicon files to your website root or a /favicons folder. Then paste the generated HTML code into your site's &lt;head&gt; section. FaviCraft generates the exact code you need.</span>
                     </div>
                 </div>
 
-                <div class="faq-item">
-                    <div class="faq-question">
-                        Why is my logo appearing small in tabs?
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        This usually happens when there's too much empty space around your logo. FaviCraft's smart auto-crop feature detects and removes this wasted space automatically, making your logo appear much larger and more prominent in browser tabs.
+                <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <div class="faq-question" itemprop="name">Why does my logo look tiny in browser tabs?<span class="faq-toggle">+</span></div>
+                    <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <span itemprop="text">This happens when your source image has too much empty or transparent space around the logo. FaviCraft's auto-crop detects this padding and removes it, making your logo appear much larger at small sizes.</span>
                     </div>
                 </div>
             </div>
@@ -268,21 +423,47 @@
     <section class="cta-section">
         <div class="container">
             <h2>Ready to Create Your Perfect Favicon?</h2>
-            <p>Join thousands of developers and designers who trust FaviCraft</p>
-            <a href="./main.html" class="cta-button">Get Started Now - It's Free →</a>
+            <p>Join thousands of developers and designers who use FaviCraft</p>
+            <a href="./main.html" class="cta-button">Get Started — It's Free</a>
         </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <div class="footer-content">
-            <div class="footer-main">
-                <h3>FaviCraft</h3>
-                <p>Professional favicon generator. Free forever.</p>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="/" class="nav-logo" aria-label="FaviCraft home">
+                    <div class="nav-logo-mark" aria-hidden="true">
+                        <svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="1" y="1" width="7" height="7" rx="1.5"/>
+                            <rect x="10" y="1" width="7" height="7" rx="1.5"/>
+                            <rect x="1" y="10" width="7" height="7" rx="1.5"/>
+                            <rect x="10" y="10" width="7" height="7" rx="1.5"/>
+                        </svg>
+                    </div>
+                    <span class="nav-logo-text">FaviCraft</span>
+                </a>
+                <p>Professional favicon generator. Free forever. Processing happens entirely in your browser — your images stay on your device.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="./main.html">Open Tool</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="favicons/favicon-implementation.html">HTML Guide</a></li>
+                </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2025 FaviCraft. Made for developers and designers.</p>
+            <p>&copy; 2026 FaviCraft. Made with care for developers and designers.</p>
+            <p>All image processing is local — your files never leave your device.</p>
         </div>
     </footer>
 

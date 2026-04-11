@@ -1,71 +1,48 @@
 
-// FAQ Toggle
+// Navbar scroll effect
+const nav = document.getElementById('nav');
+if (nav) {
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+}
+
+// FAQ accordion — close others when one opens
 document.querySelectorAll('.faq-item').forEach(item => {
     item.addEventListener('click', () => {
-        item.classList.toggle('active');
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item.active').forEach(other => {
+            if (other !== item) other.classList.remove('active');
+        });
+        item.classList.toggle('active', !isActive);
     });
 });
 
-// Smooth scroll for CTA buttons
+// Smooth scroll for anchor links (offset for fixed navbar)
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
+    anchor.addEventListener('click', function(e) {
         const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
+        if (!target) return;
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: 'smooth' });
     });
 });
 
-// Scroll animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
+// Staggered scroll-triggered fade-in animations
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
+        if (!entry.isIntersecting) return;
+        // Stagger siblings in the same grid/list container
+        const siblings = Array.from(
+            entry.target.parentElement.querySelectorAll('.fade-in:not(.visible)')
+        );
+        siblings.forEach((el, idx) => {
+            setTimeout(() => el.classList.add('visible'), idx * 75);
+        });
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
     });
-}, observerOptions);
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 
-document.querySelectorAll('.fade-in').forEach(el => {
-    observer.observe(el);
-});
-
-// Update stats dynamically (optional - simulate live stats)
-function animateValue(element, start, end, duration) {
-    let startTimestamp = null;
-    const step = (timestamp) => {
-        if (!startTimestamp) startTimestamp = timestamp;
-        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-        const value = Math.floor(progress * (end - start) + start);
-        element.textContent = value.toLocaleString() + '+';
-        if (progress < 1) {
-            window.requestAnimationFrame(step);
-        }
-    };
-    window.requestAnimationFrame(step);
-}
-
-// Animate stats when visible
-const statsObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const statItems = entry.target.querySelectorAll('.stat-item h4');
-            statItems[0].textContent = '0';
-            animateValue(statItems[0], 0, 10000, 2000);
-            statsObserver.unobserve(entry.target);
-        }
-    });
-});
-
-const statsSection = document.querySelector('.stats');
-if (statsSection) {
-    statsObserver.observe(statsSection);
-}
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));

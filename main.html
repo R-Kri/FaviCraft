@@ -3,106 +3,214 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FaviCraft - Professional Favicon Generator</title>
-    <meta name="description" content="Create perfect favicons with smart auto-crop and batch processing. Free online tool with no signup required.">
-    
-    <!-- Favicon Implementation -->
+    <title>FaviCraft — Favicon Generator Tool</title>
+    <meta name="description" content="Generate professional favicons from your logo. Smart auto-crop, transparent background, all sizes in one download. Free and private.">
+    <meta name="robots" content="noindex, follow">
+
+    <!-- Favicons -->
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png?v=1">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png?v=1">
-    <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png?v=1">
-    <link rel="icon" type="image/png" sizes="192x192" href="favicons/android-chrome-192x192.png?v=1">
-    <link rel="icon" type="image/png" sizes="512x512" href="favicons/android-chrome-512x512.png?v=1">
-    <meta name="msapplication-TileColor" content="#667eea">
-    <meta name="theme-color" content="#667eea">
-    
+    <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+    <meta name="theme-color" content="#6366f1">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>🎯 FaviCraft</h1>
-        <p class="subtitle">Professional favicon generator with smart auto-crop and batch processing</p>
 
-        <div class="alert">
-            <h3>⚠️ Why Your Logo Looks Small</h3>
-            <p><strong>Problem:</strong> Your favicon image has too much transparent/white space around it. This makes the actual logo appear tiny in browser tabs.</p>
-            <p><strong>Solution:</strong> This tool will automatically detect and crop the empty space, then generate perfectly sized favicons that fill the entire space, making your logo look MUCH bigger!</p>
+    <!-- App Navbar -->
+    <nav class="app-nav" aria-label="App navigation">
+        <div class="app-nav-inner">
+            <a href="./landingPage.html" class="nav-back" aria-label="Back to home">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
+                    <path fill-rule="evenodd" d="M14 8a.75.75 0 01-.75.75H4.56l3.22 3.22a.75.75 0 11-1.06 1.06l-4.5-4.5a.75.75 0 010-1.06l4.5-4.5a.75.75 0 011.06 1.06L4.56 7.25H13.25A.75.75 0 0114 8z" clip-rule="evenodd"/>
+                </svg>
+                Home
+            </a>
+            <a href="./landingPage.html" class="app-nav-logo" aria-label="FaviCraft">
+                <div class="app-nav-logo-mark" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="1" y="1" width="7" height="7" rx="1.5"/>
+                        <rect x="10" y="1" width="7" height="7" rx="1.5"/>
+                        <rect x="1" y="10" width="7" height="7" rx="1.5"/>
+                        <rect x="10" y="10" width="7" height="7" rx="1.5"/>
+                    </svg>
+                </div>
+                <span class="app-nav-logo-text">FaviCraft</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="app-container">
+
+        <div class="page-header">
+            <h1>Favicon Generator</h1>
+            <p>Upload your logo and download all favicon sizes in seconds</p>
         </div>
 
+        <!-- Info Panel (collapsible) -->
+        <div class="info-panel" id="infoPanel">
+            <div class="info-panel-header">
+                <div class="info-panel-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/>
+                    </svg>
+                    Why does my logo look tiny in browser tabs?
+                </div>
+                <span class="info-toggle">+</span>
+            </div>
+            <div class="info-panel-body">
+                <p><strong>Problem:</strong> Your favicon image has too much transparent or white space around the actual logo. This pushes the logo into a tiny corner of the browser tab.</p>
+                <p><strong>Solution:</strong> FaviCraft's smart auto-crop detects and removes this wasted space, then generates perfectly sized favicons that fill the entire icon area — making your logo look much bigger.</p>
+            </div>
+        </div>
+
+        <!-- Upload Section -->
         <div class="upload-section" id="uploadSection">
-            <p style="color: #64748b; margin-bottom: 20px; font-size: 18px;">📁 Drag & drop your favicon(s) here, or click to browse</p>
-            <label for="fileInput" class="upload-btn">Choose Your Favicon(s)</label>
+            <div class="upload-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+            </div>
+            <h3>Drop your logo here</h3>
+            <p>or click to browse your files</p>
+            <label for="fileInput" class="upload-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" width="15" height="15">
+                    <path d="M8.75 2.75a.75.75 0 00-1.5 0v5.69L5.03 6.22a.75.75 0 00-1.06 1.06l3.5 3.5a.75.75 0 001.06 0l3.5-3.5a.75.75 0 00-1.06-1.06L8.75 8.44V2.75z"/>
+                    <path d="M3.5 9.75a.75.75 0 00-1.5 0v1.5A2.75 2.75 0 004.75 14h6.5A2.75 2.75 0 0014 11.25v-1.5a.75.75 0 00-1.5 0v1.5c0 .69-.56 1.25-1.25 1.25h-6.5c-.69 0-1.25-.56-1.25-1.25v-1.5z"/>
+                </svg>
+                Choose File(s)
+            </label>
             <input type="file" id="fileInput" accept="image/*" multiple>
-            <p id="fileName" style="margin-top: 15px; color: #94a3b8; font-size: 14px;"></p>
-            <div class="batch-info" style="margin-top: 15px; padding: 12px; background: #f8fafc; border-radius: 8px; border-left: 3px solid #667eea;">
-                <p style="color: #475569; font-size: 13px; margin: 0; font-weight: 500;">💡 Select multiple files for batch processing! Supports PNG, JPG, WebP, SVG up to 10MB each.</p>
+            <div class="upload-hint">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
+                    <path fill-rule="evenodd" d="M15 8A7 7 0 111 8a7 7 0 0114 0zm-6-3.5a.5.5 0 11-1 0 .5.5 0 011 0zM7.5 6.5a.75.75 0 000 1.5h.25v2.25h-.25a.75.75 0 000 1.5h2a.75.75 0 000-1.5h-.25V7.25A.75.75 0 008.5 6.5h-1z" clip-rule="evenodd"/>
+                </svg>
+                Supports PNG, JPG, SVG, WebP up to 10MB · Select multiple for batch
             </div>
+            <p class="file-name" id="fileName"></p>
         </div>
 
-        <div class="controls" id="controls">
-            <h3 style="margin-bottom: 20px; color: #1e293b;">🎨 Adjust Settings</h3>
-            <div class="control-row">
+        <!-- Controls -->
+        <div class="controls-section" id="controls">
+            <div class="controls-title">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M10 3.75a2 2 0 10-4 0 2 2 0 004 0zM17.25 4.5a.75.75 0 000-1.5h-5.5a.75.75 0 000 1.5h5.5zM5 3.75a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5a.75.75 0 01.75.75zM4.25 17a.75.75 0 000-1.5h-1.5a.75.75 0 000 1.5h1.5zM17.25 17a.75.75 0 000-1.5h-5.5a.75.75 0 000 1.5h5.5zM9 10a.75.75 0 01-.75.75h-5.5a.75.75 0 010-1.5h5.5A.75.75 0 019 10zM17.25 10.75a.75.75 0 000-1.5h-1.5a.75.75 0 000 1.5h1.5zM14 10a2 2 0 10-4 0 2 2 0 004 0zM10 16.25a2 2 0 10-4 0 2 2 0 004 0z"/>
+                </svg>
+                Adjust Settings
+            </div>
+            <div class="control-grid">
                 <div class="control-group">
-                    <label>Crop Aggressiveness: <span class="value-display" id="cropValue">Auto</span></label>
+                    <div class="control-label-row">
+                        <label for="cropSlider">Crop Aggressiveness</label>
+                        <span class="value-badge" id="cropValue">Auto</span>
+                    </div>
                     <input type="range" id="cropSlider" min="0" max="20" value="5" step="1">
-                    <p style="font-size: 12px; color: #64748b; margin-top: 5px;">Higher = More aggressive cropping</p>
+                    <p class="control-hint">Higher = more whitespace removed</p>
                 </div>
                 <div class="control-group">
-                    <label>Final Padding: <span class="value-display" id="paddingValue">8%</span></label>
+                    <div class="control-label-row">
+                        <label for="paddingSlider">Final Padding</label>
+                        <span class="value-badge" id="paddingValue">8%</span>
+                    </div>
                     <input type="range" id="paddingSlider" min="0" max="20" value="8" step="1">
-                    <p style="font-size: 12px; color: #64748b; margin-top: 5px;">Space around logo in final output</p>
+                    <p class="control-hint">Space around logo in final output</p>
                 </div>
                 <div class="control-group">
-                    <label>Background:</label>
-                    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                        <label style="display: flex; align-items: center; gap: 8px; margin: 0;">
-                            <input type="checkbox" id="transparentBg" style="width: 20px; height: 20px; cursor: pointer;">
-                            <span style="font-weight: normal; font-size: 14px;">Transparent</span>
+                    <label>Background</label>
+                    <div class="bg-controls">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="transparentBg">
+                            <span>Transparent</span>
                         </label>
-                        <input type="color" id="bgColor" value="#ffffff" style="width: 100px; height: 40px; border-radius: 8px; border: 2px solid #e2e8f0; cursor: pointer;">
-                        <button id="removeBgBtn" class="ai-btn" style="padding: 8px 16px; background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform 0.2s; opacity: 0.7;" title="Advanced feature - Remove background automatically">🤖 Smart Remove BG</button>
+                        <input type="color" id="bgColor" value="#ffffff" title="Background color">
+                        <button id="removeBgBtn" class="ai-btn" title="Remove background with AI (requires API key)">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" width="13" height="13">
+                                <path d="M13.5 2.5a.5.5 0 01.5.5v1a.5.5 0 01-.5.5H12V6a.5.5 0 01-1 0V4.5h-1.5a.5.5 0 010-1H11V2a.5.5 0 011 0v.5h1.5z"/>
+                                <path fill-rule="evenodd" d="M2.25 5.75a.75.75 0 01.75-.75h6a.75.75 0 010 1.5H3a.75.75 0 01-.75-.75zm0 4a.75.75 0 01.75-.75h6a.75.75 0 010 1.5H3a.75.75 0 01-.75-.75zm0 4a.75.75 0 01.75-.75h3.5a.75.75 0 010 1.5H3a.75.75 0 01-.75-.75z" clip-rule="evenodd"/>
+                            </svg>
+                            Smart Remove BG
+                        </button>
                     </div>
-                    <p style="font-size: 11px; color: #64748b; margin-top: 5px;">Smart background removal (optional advanced feature)</p>
+                    <p class="control-hint">Optional AI background removal (needs API key)</p>
                 </div>
             </div>
         </div>
 
+        <!-- Preview Section -->
         <div class="preview-section" id="previewSection">
-            <h2 style="margin-bottom: 20px; color: #1e293b;">👀 Before & After Comparison</h2>
-            <div class="comparison">
-                <div class="comparison-item">
-                    <h3>❌ Original (Too Small)</h3>
-                    <div class="canvas-wrapper">
-                        <canvas id="originalCanvas" width="32" height="32"></canvas>
-                    </div>
-                    <p class="size-label">Your current favicon at 32x32</p>
-                    <div class="stats">
-                        <p><strong>Issue:</strong> <span id="originalIssue"></span></p>
-                    </div>
+
+            <!-- Before / After Comparison -->
+            <div class="section-card">
+                <div class="section-card-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/>
+                        <path fill-rule="evenodd" d="M.664 10.59a1.651 1.651 0 010-1.186A10.004 10.004 0 0110 3c4.257 0 7.893 2.66 9.336 6.41.147.381.146.804 0 1.186A10.004 10.004 0 0110 17c-4.257 0-7.893-2.66-9.336-6.41zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                    </svg>
+                    Before &amp; After Comparison
                 </div>
-                <div class="comparison-item">
-                    <h3>✅ Optimized (Bigger!)</h3>
-                    <div class="canvas-wrapper">
-                        <canvas id="optimizedCanvas" width="32" height="32"></canvas>
+                <div class="comparison">
+                    <div class="comparison-item">
+                        <h3>Original</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="originalCanvas" width="32" height="32"></canvas>
+                        </div>
+                        <p class="size-label">At 32×32 pixels</p>
+                        <div class="stats-badge">
+                            <p>Issue: <span id="originalIssue">—</span></p>
+                        </div>
                     </div>
-                    <p class="size-label">Cropped and resized to 32x32</p>
-                    <div class="stats">
-                        <p><strong>Improvement:</strong> <span id="improvement"></span></p>
+                    <div class="comparison-item">
+                        <h3>Optimized</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="optimizedCanvas" width="32" height="32"></canvas>
+                        </div>
+                        <p class="size-label">Auto-cropped to 32×32</p>
+                        <div class="stats-badge">
+                            <p>Improvement: <span id="improvement">—</span></p>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <h2 style="margin-bottom: 20px; color: #1e293b;">💾 Download All Sizes</h2>
-            <div class="output-grid" id="outputGrid"></div>
-            <div class="action-buttons">
-                <button class="download-all" id="downloadAllBtn">⬇️ Download All Favicons</button>
-                <button class="generate-html" id="generateHtmlBtn">📋 Copy HTML Code</button>
+            <!-- Download All Sizes -->
+            <div class="section-card">
+                <div class="section-card-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10.75 2.75a.75.75 0 00-1.5 0v8.614L7.29 9.22a.75.75 0 00-1.08 1.04l3.25 3.5a.75.75 0 001.08 0l3.25-3.5a.75.75 0 10-1.08-1.04l-1.96 2.144V2.75z"/>
+                        <path d="M3.5 12.75a.75.75 0 00-1.5 0v2.5A2.75 2.75 0 004.75 18h10.5A2.75 2.75 0 0018 15.25v-2.5a.75.75 0 00-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5z"/>
+                    </svg>
+                    All Favicon Sizes
+                </div>
+                <div class="output-grid" id="outputGrid"></div>
+                <div class="action-buttons">
+                    <button class="btn-download-all" id="downloadAllBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" width="16" height="16">
+                            <path d="M8.75 2.75a.75.75 0 00-1.5 0v5.69L5.03 6.22a.75.75 0 00-1.06 1.06l3.5 3.5a.75.75 0 001.06 0l3.5-3.5a.75.75 0 00-1.06-1.06L8.75 8.44V2.75z"/>
+                            <path d="M3.5 9.75a.75.75 0 00-1.5 0v1.5A2.75 2.75 0 004.75 14h6.5A2.75 2.75 0 0014 11.25v-1.5a.75.75 0 00-1.5 0v1.5c0 .69-.56 1.25-1.25 1.25h-6.5c-.69 0-1.25-.56-1.25-1.25v-1.5z"/>
+                        </svg>
+                        Download All Favicons
+                    </button>
+                    <button class="btn-copy-html" id="generateHtmlBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" width="16" height="16">
+                            <path d="M9.196.49a.75.75 0 00-1.392-.577l-3 7.25a.75.75 0 001.392.577l3-7.25zM5.03 3.22a.75.75 0 010 1.06L2.56 6.75l2.47 2.47a.75.75 0 01-1.06 1.06L.97 7.31a.75.75 0 010-1.06L3.97 3.22a.75.75 0 011.06 0zm5.94 0a.75.75 0 011.06 0l3 3a.75.75 0 010 1.06l-3 3a.75.75 0 11-1.06-1.06l2.47-2.47-2.47-2.47a.75.75 0 010-1.06z"/>
+                        </svg>
+                        Copy HTML Code
+                    </button>
+                </div>
             </div>
         </div>
-    </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="script.js"></script>
 </body>
 </html>

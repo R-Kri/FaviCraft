@@ -1,7 +1,3 @@
-// FaviCraft - Enhanced Favicon Generator v2.0
-// Features: AI Background Removal, Batch Processing, Enhanced Error Handling
-
-// Configuration constants
 const FAVICON_SIZES = [
     { name: 'favicon-16x16.png', size: 16, label: '16×16 (Browser Tab)' },
     { name: 'favicon-32x32.png', size: 32, label: '32×32 (Retina Display)' },
@@ -21,12 +17,12 @@ class FaviCraft {
         this.croppedImageData = null;
         this.isProcessing = false;
         this.removeApiKey = null;
-        
+
         this.initializeElements();
         this.bindEvents();
         this.loadSettings();
     }
-    
+
     initializeElements() {
         this.fileInput = document.getElementById('fileInput');
         this.uploadSection = document.getElementById('uploadSection');
@@ -41,8 +37,9 @@ class FaviCraft {
         this.transparentBgCheckbox = document.getElementById('transparentBg');
         this.outputGrid = document.getElementById('outputGrid');
         this.downloadAllBtn = document.getElementById('downloadAllBtn');
+        this.infoPanel = document.getElementById('infoPanel');
     }
-    
+
     loadSettings() {
         const savedSettings = localStorage.getItem('favicraft-settings');
         if (savedSettings) {
@@ -59,7 +56,7 @@ class FaviCraft {
             }
         }
     }
-    
+
     saveSettings() {
         const settings = {
             cropValue: this.cropSlider.value,
@@ -70,13 +67,13 @@ class FaviCraft {
         };
         localStorage.setItem('favicraft-settings', JSON.stringify(settings));
     }
-    
+
     updateDisplayValues() {
         const val = this.cropSlider.value;
         this.cropValue.textContent = val == 0 ? 'None' : val == 5 ? 'Auto' : val < 5 ? 'Light' : 'Aggressive';
         this.paddingValue.textContent = this.paddingSlider.value + '%';
     }
-    
+
     bindEvents() {
         // Drag and drop events
         this.uploadSection.addEventListener('dragover', (e) => {
@@ -91,7 +88,7 @@ class FaviCraft {
         this.uploadSection.addEventListener('drop', (e) => {
             e.preventDefault();
             this.uploadSection.classList.remove('dragover');
-            const files = Array.from(e.dataTransfer.files).filter(file => 
+            const files = Array.from(e.dataTransfer.files).filter(file =>
                 file.type.startsWith('image/'));
             if (files.length > 0) {
                 this.handleFiles(files);
@@ -110,7 +107,7 @@ class FaviCraft {
             this.saveSettings();
             if (this.uploadedImages.length > 0) this.generateAll();
         });
-        
+
         this.paddingSlider.addEventListener('input', () => {
             this.updateDisplayValues();
             this.saveSettings();
@@ -129,30 +126,35 @@ class FaviCraft {
         });
 
         this.downloadAllBtn.addEventListener('click', () => this.downloadAllFavicons());
-        
-        // New Phase 2 feature buttons
+
         const removeBgBtn = document.getElementById('removeBgBtn');
-        const generateHtmlBtn = document.getElementById('generateHtmlBtn');
-        
         if (removeBgBtn) {
             removeBgBtn.addEventListener('click', () => this.handleRemoveBackground());
         }
-        
+
+        const generateHtmlBtn = document.getElementById('generateHtmlBtn');
         if (generateHtmlBtn) {
             generateHtmlBtn.addEventListener('click', () => this.copyHtmlCode());
         }
+
+        // Info panel toggle
+        if (this.infoPanel) {
+            this.infoPanel.addEventListener('click', () => {
+                this.infoPanel.classList.toggle('open');
+            });
+        }
     }
-    
+
     // Enhanced file handling with validation and batch support
     async handleFiles(files) {
         if (this.isProcessing) {
             this.showNotification('Please wait for current processing to complete', 'warning');
             return;
         }
-        
+
         const validFiles = [];
         const errors = [];
-        
+
         for (const file of files) {
             if (!this.validateFile(file)) {
                 errors.push(`${file.name}: Invalid file type or size`);
@@ -160,23 +162,23 @@ class FaviCraft {
             }
             validFiles.push(file);
         }
-        
+
         if (errors.length > 0) {
             this.showNotification(errors.join('\n'), 'error');
         }
-        
+
         if (validFiles.length === 0) return;
-        
+
         this.isProcessing = true;
         this.showProgressBar(true);
-        
+
         try {
             this.uploadedImages = [];
-            
+
             for (let i = 0; i < validFiles.length; i++) {
                 const file = validFiles[i];
                 this.updateProgress((i / validFiles.length) * 50, `Loading ${file.name}...`);
-                
+
                 const imageData = await this.loadImage(file);
                 this.uploadedImages.push({
                     file,
@@ -184,15 +186,15 @@ class FaviCraft {
                     originalName: file.name
                 });
             }
-            
+
             this.currentImageIndex = 0;
             this.updateFileDisplay();
             this.controls.style.display = 'block';
             this.previewSection.style.display = 'block';
-            
+
             this.updateProgress(100, 'Processing complete!');
             await this.generateAll();
-            
+
         } catch (error) {
             this.showNotification(`Error processing files: ${error.message}`, 'error');
         } finally {
@@ -200,7 +202,7 @@ class FaviCraft {
             setTimeout(() => this.showProgressBar(false), 1000);
         }
     }
-    
+
     validateFile(file) {
         if (!SUPPORTED_FORMATS.includes(file.type)) {
             return false;
@@ -210,7 +212,7 @@ class FaviCraft {
         }
         return true;
     }
-    
+
     loadImage(file) {
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
@@ -226,7 +228,7 @@ class FaviCraft {
             reader.readAsDataURL(file);
         });
     }
-    
+
     updateFileDisplay() {
         const totalFiles = this.uploadedImages.length;
         if (totalFiles === 1) {
@@ -244,12 +246,12 @@ class FaviCraft {
             this.removeApiKey = apiKey;
             this.saveSettings();
         }
-        
+
         try {
             const formData = new FormData();
             formData.append('image_file', imageFile);
             formData.append('size', 'auto');
-            
+
             const response = await fetch(REMOVE_BG_API_URL, {
                 method: 'POST',
                 headers: {
@@ -257,20 +259,20 @@ class FaviCraft {
                 },
                 body: formData
             });
-            
+
             if (!response.ok) {
                 throw new Error(`API Error: ${response.status}`);
             }
-            
+
             const blob = await response.blob();
             return await this.blobToImage(blob);
-            
+
         } catch (error) {
             this.showNotification(`Background removal failed: ${error.message}`, 'error');
             return null;
         }
     }
-    
+
     blobToImage(blob) {
         return new Promise((resolve, reject) => {
             const img = new Image();
@@ -286,7 +288,7 @@ class FaviCraft {
             img.src = url;
         });
     }
-    
+
     // Enhanced crop function with better edge detection
     cropImage(img, threshold) {
         const canvas = document.createElement('canvas');
@@ -431,6 +433,9 @@ class FaviCraft {
             title.textContent = sizeInfo.label;
             item.appendChild(title);
 
+            const canvasWrap = document.createElement('div');
+            canvasWrap.className = 'output-canvas-wrap';
+
             const canvas = document.createElement('canvas');
             canvas.width = sizeInfo.size;
             canvas.height = sizeInfo.size;
@@ -446,16 +451,17 @@ class FaviCraft {
             }
             ctx.drawImage(cropped.canvas, padding, padding, drawSize, drawSize);
 
-            canvas.style.width = Math.min(sizeInfo.size * 2, 120) + 'px';
-            canvas.style.height = Math.min(sizeInfo.size * 2, 120) + 'px';
+            const displaySize = Math.min(sizeInfo.size * 2, 112);
+            canvas.style.width = displaySize + 'px';
+            canvas.style.height = displaySize + 'px';
             canvas.style.imageRendering = 'pixelated';
 
-            // Add checkered background for transparent preview
             if (isTransparent) {
-                canvas.style.background = 'repeating-conic-gradient(#ddd 0% 25%, white 0% 50%) 50% / 20px 20px';
+                canvas.style.background = 'repeating-conic-gradient(#ddd 0% 25%, white 0% 50%) 50% / 16px 16px';
             }
 
-            item.appendChild(canvas);
+            canvasWrap.appendChild(canvas);
+            item.appendChild(canvasWrap);
 
             const sizeLabel = document.createElement('p');
             sizeLabel.className = 'size-label';
@@ -464,7 +470,7 @@ class FaviCraft {
 
             const btn = document.createElement('button');
             btn.className = 'download-btn';
-            btn.textContent = '⬇️ Download';
+            btn.textContent = 'Download';
             btn.onclick = () => this.downloadCanvas(canvas, sizeInfo.name);
             item.appendChild(btn);
 
@@ -528,13 +534,13 @@ class FaviCraft {
 <head>
     <!-- Favicon Implementation Code -->
     <!-- Copy the lines below to your website's <head> section -->
-    
+
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
-    
+
     <!-- Optional: Add these for better browser support -->
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="theme-color" content="#ffffff">
@@ -548,49 +554,34 @@ class FaviCraft {
 </body>
 </html>`;
     }
-    
-    // Utility methods for UI feedback
+
     showNotification(message, type = 'info') {
         let notification = document.getElementById('notification');
         if (!notification) {
             notification = document.createElement('div');
             notification.id = 'notification';
-            notification.style.cssText = `
-                position: fixed;
-                top: 20px;
-                right: 20px;
-                padding: 15px 20px;
-                border-radius: 8px;
-                color: white;
-                font-weight: 600;
-                z-index: 1000;
-                max-width: 400px;
-                word-wrap: break-word;
-                transition: all 0.3s ease;
-            `;
             document.body.appendChild(notification);
         }
-        
+
         const colors = {
             info: '#3b82f6',
             success: '#10b981',
             warning: '#f59e0b',
             error: '#ef4444'
         };
-        
+
         notification.style.backgroundColor = colors[type] || colors.info;
         notification.textContent = message;
         notification.style.display = 'block';
         notification.style.opacity = '1';
-        
-        setTimeout(() => {
+
+        clearTimeout(this._notifTimeout);
+        this._notifTimeout = setTimeout(() => {
             notification.style.opacity = '0';
-            setTimeout(() => {
-                notification.style.display = 'none';
-            }, 300);
+            setTimeout(() => { notification.style.display = 'none'; }, 300);
         }, 4000);
     }
-    
+
     showProgressBar(show) {
         let progressBar = document.getElementById('progress-bar');
         if (!progressBar && show) {
@@ -608,26 +599,26 @@ class FaviCraft {
             `;
             document.body.appendChild(progressBar);
         }
-        
+
         if (progressBar) {
             progressBar.style.display = show ? 'block' : 'none';
         }
     }
-    
+
     updateProgress(percent, text) {
         const progressFill = document.getElementById('progress-fill');
         const progressText = document.getElementById('progress-text');
         if (progressFill) progressFill.style.width = percent + '%';
         if (progressText) progressText.textContent = text;
     }
-    
+
     // Handle AI background removal (simplified)
     async handleRemoveBackground() {
         if (this.uploadedImages.length === 0) {
             this.showNotification('Please upload an image first', 'warning');
             return;
         }
-        
+
         // Show info about the feature
         const useFeature = confirm(`Smart Background Removal
 
@@ -639,16 +630,16 @@ To use this feature, you'll need a free API key from Remove.bg:
 3. Get your API key from your account
 
 Would you like to continue and enter your API key?`);
-        
+
         if (!useFeature) {
             this.showNotification('You can always use the transparent background option instead!', 'info');
             return;
         }
-        
+
         const currentImage = this.uploadedImages[this.currentImageIndex];
         this.showProgressBar(true);
         this.updateProgress(0, 'Removing background with AI...');
-        
+
         try {
             const processedImage = await this.removeBackground(currentImage.file);
             if (processedImage) {
@@ -664,7 +655,7 @@ Would you like to continue and enter your API key?`);
             setTimeout(() => this.showProgressBar(false), 1000);
         }
     }
-    
+
     // Copy HTML implementation code to clipboard
     copyHtmlCode() {
         const htmlCode = `<!-- Favicon Implementation Code -->
